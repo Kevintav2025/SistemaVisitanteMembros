@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background-color: #0f172a; color: white; margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+    .container { background: #1e293b; padding: 30px; border-radius: 20px; width: 90%; max-width: 380px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); text-align: center; border: 1px solid #334155; }
+    h1 { color: #38bdf8; font-size: 22px; margin-bottom: 30px; }
+    .btn-opcao { background: #334155; padding: 20px; border-radius: 15px; margin-bottom: 15px; cursor: pointer; display: flex; align-items: center; transition: 0.3s; border: 1px solid transparent; }
+    .btn-opcao:hover { background: #475569; border-color: #38bdf8; transform: translateY(-3px); }
+    .icon { font-size: 30px; margin-right: 20px; }
+    .info { text-align: left; }
+    .info b { display: block; font-size: 16px; }
+    .info span { font-size: 12px; color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Sistema Kevin Tavares 🚀</h1>
+    
+    <div class="btn-opcao" onclick="irPara('registromembros')">
+      <div class="icon">👤</div>
+      <div class="info"><b>Novo Cadastro</b><span>Membros e Visitantes</span></div>
+    </div>
+
+    <div class="btn-opcao" onclick="irPara('relatorio')">
+      <div class="icon">📊</div>
+      <div class="info"><b>Relatórios</b><span>Ver totais e Gerar PDF</span></div>
+    </div>
+  </div>
+
+  <script>
+    function irPara(p) {
+      google.script.run.withSuccessHandler(function(url) {
+        window.location.href = url + "?page=" + p;
+      }).getAppUrl();
+    }
+  </script>
+</body>
+</html>

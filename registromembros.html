@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background-color: #0f172a; color: white; display: flex; flex-direction: column; align-items: center; padding: 20px; margin: 0; }
+    .card-cadastro { background: #1e293b; padding: 25px; border-radius: 12px; width: 100%; max-width: 350px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); border-top: 4px solid #38bdf8; }
+    h2 { text-align: center; margin-top: 0; font-size: 20px; }
+    .campo { margin-bottom: 15px; }
+    label { display: block; margin-bottom: 5px; font-size: 14px; color: #94a3b8; }
+    input, select, textarea { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: white; box-sizing: border-box; }
+    textarea { resize: vertical; height: 80px; font-family: inherit; }
+    
+    .btn-container { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+    button { padding: 12px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s; font-size: 14px; width: 100%; }
+    .btn-salvar { background: #38bdf8; color: #0f172a; }
+    .btn-voltar { background: #334155; color: white; }
+    button:active { transform: scale(0.98); }
+  </style>
+</head>
+<body>
+
+  <div class="card-cadastro">
+    <h2>Novo Cadastro 👤</h2>
+    
+    <div class="campo">
+      <label>Nome Completo</label>
+      <input type="text" id="nome" placeholder="Digite o nome">
+    </div>
+
+    <div class="campo">
+      <label>WhatsApp</label>
+      <input type="text" id="telefone" placeholder="(91) 9....">
+    </div>
+
+    <div class="campo">
+      <label>Categoria</label>
+      <select id="categoria">
+        <option value="Membro">Membro</option>
+        <option value="Visitante">Visitante</option>
+      </select>
+    </div>
+
+    <div class="campo">
+      <label>Descrição/Observação</label>
+      <textarea id="descricao" placeholder="Ex: Veio com tal pessoa..."></textarea>
+    </div>
+
+    <div class="btn-container">
+      <button class="btn-salvar" onclick="salvar()">✅ Salvar na Planilha</button>
+      <button type="button" class="btn-voltar" onclick="voltar()">⬅️ Voltar ao Menu</button>
+    </div>
+  </div>
+
+  <script>
+    function salvar() {
+      const btn = document.querySelector('.btn-salvar');
+      btn.disabled = true;
+      btn.innerText = "Salvando...";
+
+      const dados = {
+        nome: document.getElementById('nome').value,
+        telefone: document.getElementById('telefone').value,
+        categoria: document.getElementById('categoria').value,
+        descricao: document.getElementById('descricao').value
+      };
+
+      google.script.run.withSuccessHandler(function(res) {
+        alert(res);
+        document.getElementById('nome').value = "";
+        document.getElementById('telefone').value = "";
+        document.getElementById('descricao').value = "";
+        btn.disabled = false;
+        btn.innerText = "✅ Salvar na Planilha";
+      }).salvarPessoa(dados);
+    }
+
+   function voltar() {
+  google.script.run.withSuccessHandler(function(url) {
+    // Adicionamos o 'top.location' para ele forçar a saída da proteção do Google
+    window.top.location.href = url + "?page=gestao"; 
+  }).getAppUrl();
+}
+  </script>
+</body>
+</html>

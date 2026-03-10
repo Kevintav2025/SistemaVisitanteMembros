@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: sans-serif; background-color: #0f172a; color: white; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+    .card { background: #1e293b; padding: 30px; border-radius: 15px; width: 90%; max-width: 350px; text-align: center; border-top: 5px solid #10b981; }
+    .valor { font-size: 50px; font-weight: bold; color: #10b981; margin: 15px 0; }
+    button { width: 100%; padding: 15px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; color: white; margin-top: 10px; }
+    .btn-pdf { background-color: #10b981; }
+    .btn-voltar { background-color: #334155; margin-top: 15px; }
+  </style>
+</head>
+<body onload="carregar()">
+  <h2>Resumo Geral 📊</h2>
+  <div class="card">
+    <div style="color: #94a3b8; font-size: 12px; font-weight: bold;">MEMBROS CADASTRADOS</div>
+    <div id="num" class="valor">...</div>
+    <button id="btn" class="btn-pdf" onclick="gerar()">📄 Gerar Relatório PDF</button>
+    <button class="btn-voltar" onclick="voltar()">⬅️ Voltar ao Menu</button>
+  </div>
+
+  <script>
+    function carregar() { google.script.run.withSuccessHandler(n => document.getElementById('num').innerText = n).contarRegistros(); }
+    function gerar() {
+      document.getElementById('btn').innerText = "⏳ Gerando...";
+      google.script.run.withSuccessHandler(url => { window.open(url, '_blank'); document.getElementById('btn').innerText = "📄 Gerar Relatório PDF"; }).gerarRelatorioPDF();
+    }
+   function voltar() {
+  google.script.run.withSuccessHandler(function(url) {
+    // Adicionamos o 'top.location' para ele forçar a saída da proteção do Google
+    window.top.location.href = url + "?page=gestao"; 
+  }).getAppUrl();
+}
+  </script>
+</body>
+</html>
